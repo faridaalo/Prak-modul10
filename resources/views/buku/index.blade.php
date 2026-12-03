@@ -1,49 +1,56 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Buku</title>
 </head>
 <body>
 
-<h1>Daftar Buku</h1>
+    <h1>Daftar Buku</h1>
 
-<p>
-    <a href="{{ route('buku.create') }}">Tambah Buku</a>
-</p>
+    <p>
+        Selamat datang, {{ auth()->user()->name }}!
+    </p>
 
-@if (session('status'))
-    <p>{{ session('status') }}</p>
-@endif
+    <!-- Form Logout -->
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit">Keluar (Logout)</button>
+    </form>
 
-<table border="1">
-    <tr>
-        <th>Kode</th>
-        <th>Judul</th>
-        <th>Kategori</th>
-        <th>Aksi</th>
-    </tr>
+    <hr>
 
-    @foreach ($bukus as $buku)
-    <tr>
-        <td>{{ $buku->kode }}</td>
-        <td>{{ $buku->judul }}</td>
-        <td>{{ $buku->kategori->nama }}</td>
-        <td>
-            <a href="{{ route('buku.edit', $buku) }}">
-                Ubah
-            </a>
+    <!-- Daftar Buku -->
+    <h2>Data Buku</h2>
 
-            <form action="{{ route('buku.destroy', $buku) }}"
-                  method="POST">
-                @csrf
-                @method('DELETE')
-                <button type="submit">Hapus</button>
-            </form>
-        </td>
-    </tr>
-    @endforeach
-</table>
+    @if(isset($bukus) && $bukus->count() > 0)
+
+        <table border="1" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Kode Buku</th>
+                    <th>Judul Buku</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach($bukus as $buku)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $buku->kode }}</td>
+                        <td>{{ $buku->judul }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+
+    @else
+
+        <p>Belum ada data buku.</p>
+
+    @endif
 
 </body>
 </html>
